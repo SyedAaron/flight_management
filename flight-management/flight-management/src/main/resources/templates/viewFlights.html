@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>View Flights</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <style>
+    table { width: 100%; }
+    td, th { white-space: nowrap; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Flights</h1>
+  <nav><a th:href="@{/addFlight}">Add Flight</a></nav>
+</header>
+
+<main>
+  <table>
+    <thead>
+    <tr>
+      <th>Flight ID</th>
+      <th>Flight Number</th>
+      <th>Airline</th>
+      <th>Source</th>
+      <th>Destination</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="f : ${flights}">
+      <td th:text="${f.flightId}">1</td>
+      <td th:text="${f.flightNumber}">AI-202</td>
+      <td th:text="${f.airlineName}">Air India</td>
+      <td th:text="${f.source}">Bengaluru</td>
+      <td th:text="${f.destination}">Mumbai</td>
+      <td th:text="${#numbers.formatDecimal(f.price, 1, 'POINT', 2, 'NONE')}">5999.00</td>
+      <td>
+        <a th:href="@{/updateFlight/{id}(id=${f.flightId})}">Update</a>
+        &nbsp;|&nbsp;
+        <a th:href="@{/deleteFlight/{id}(id=${f.flightId})}" onclick="return confirm('Delete this flight?')">Delete</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

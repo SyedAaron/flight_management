@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Add Flight</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+<header>
+  <h1>Add Flight</h1>
+  <nav><a th:href="@{/viewFlights}">View Flights</a></nav>
+</header>
+
+<main>
+  <form th:action="@{/saveFlight}" method="post" th:object="${flight}">
+    <label>Flight Number
+      <input type="text" th:field="*{flightNumber}" placeholder="e.g., AI-202">
+    </label>
+    <div class="error" th:if="${#fields.hasErrors('flightNumber')}" th:errors="*{flightNumber}">Error</div>
+
+    <label>Airline Name
+      <input type="text" th:field="*{airlineName}" placeholder="e.g., Air India">
+    </label>
+    <div class="error" th:if="${#fields.hasErrors('airlineName')}" th:errors="*{airlineName}">Error</div>
+
+    <label>Source
+      <input type="text" th:field="*{source}" placeholder="e.g., Bengaluru">
+    </label>
+    <div class="error" th:if="${#fields.hasErrors('source')}" th:errors="*{source}">Error</div>
+
+    <label>Destination
+      <input type="text" th:field="*{destination}" placeholder="e.g., Mumbai">
+    </label>
+    <div class="error" th:if="${#fields.hasErrors('destination')}" th:errors="*{destination}">Error</div>
+
+    <label>Price
+      <input type="number" step="0.01" th:field="*{price}" placeholder="e.g., 5999">
+    </label>
+    <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Error</div>
+
+    <button type="submit">Save</button>
+  </form>
+</main>
+</body>
+</html>
